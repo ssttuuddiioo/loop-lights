@@ -6,7 +6,7 @@ Dimly sits on top of [ENTTEC ELM](https://www.enttec.com/product/controls/addres
 
 **In daily use at Loop in Atlanta**, running the venue's pixel lighting every day. Built by Studio Studio.
 
-![3D view with presets and zones](docs/screenshots/3d-view.jpg)
+![Tapping presets and dragging zone levels in the 3D view](docs/screenshots/demo.gif)
 
 ## Why Dimly
 
@@ -30,7 +30,7 @@ ELM is a pixel mapping tool. It is built for the person who designs the system, 
 |---|---|
 | ![Mixer](docs/screenshots/mixer.jpg) | ![Settings](docs/screenshots/settings.jpg) |
 
-Screenshots show demo data.
+Screenshots and the clip above show demo data.
 
 ## How it fits together
 
