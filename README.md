@@ -4,9 +4,17 @@ A simple control screen for venue pixel lighting.
 
 Dimly sits on top of [ENTTEC ELM](https://www.enttec.com/product/controls/addressable-led-pixel-control/pixel-mapping-software/) (LED Mapper) and gives venue staff one page to run the room: pick a preset, set zone levels and colors, black out. No lighting console training needed. It opens in any browser on an iPad, phone or laptop.
 
-This repo is the install running at Loop in Atlanta. Built by Studio Studio.
+**In daily use at Loop in Atlanta**, running the venue's pixel lighting every day. Built by Studio Studio.
 
 ![3D view with presets and zones](docs/screenshots/3d-view.jpg)
+
+## Why Dimly
+
+ELM is a pixel mapping tool. It is built for the person who designs the system, not the person who opens the bar.
+
+- **One screen instead of a mapping tool.** Staff get presets, zone levels and blackout. They can't break the mapping because they never see it.
+- **It runs on the devices already in the room.** Any phone, iPad or laptop on the network, behind a login. Nobody has to walk to the lighting PC.
+- **It runs itself.** Presets fire on a clock or with the sun, and a watchdog restarts things if they stop.
 
 ## What it does
 
