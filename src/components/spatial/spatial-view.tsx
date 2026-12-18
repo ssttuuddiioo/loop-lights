@@ -7,7 +7,7 @@ import type { StageState } from '../../types/stage';
 import { ZoneSidebar } from './zone-sidebar';
 import { getScenes, getSceneStatus, activateScene } from '../../api/scenes';
 import type { Scene, SceneStatus } from '../../api/scenes';
-import { MOCK_ENABLED, MOCK_SCENES, MOCK_SCENE_STATUS } from '../../api/mock';
+import { MOCK_ENABLED, MOCK_SCENES, MOCK_SCENE_STATUS, MOCK_SCENE_LOOKS } from '../../api/mock';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -484,6 +484,8 @@ function PresetDock({ variant }: { variant: 'floating' | 'section' }) {
   const [scenes, setScenes] = useState<Record<string, Scene>>(MOCK_ENABLED ? MOCK_SCENES : {});
   const [status, setStatus] = useState<SceneStatus | null>(MOCK_ENABLED ? MOCK_SCENE_STATUS : null);
 
+  const dispatch = useAppDispatch();
+
   const refresh = useCallback(() => {
     if (MOCK_ENABLED) return;
     getScenes().then(setScenes).catch(console.error);
@@ -499,6 +501,11 @@ function PresetDock({ variant }: { variant: 'floating' | 'section' }) {
   const handleActivate = async (sceneId: string) => {
     if (MOCK_ENABLED) {
       setStatus(prev => prev ? { ...prev, activeScene: sceneId } : prev);
+      // Demo mode only: apply the preset's look so the room visibly changes.
+      (MOCK_SCENE_LOOKS[sceneId] || []).forEach((look, index) => {
+        dispatch({ type: 'SET_STAGE_COLOR', index, hex: look.color });
+        dispatch({ type: 'SET_STAGE_INTENSITY', index, value: look.intensity });
+      });
       return;
     }
     await activateScene(sceneId);

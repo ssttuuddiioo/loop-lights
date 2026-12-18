@@ -30,6 +30,27 @@ export const MOCK_SCENES: Record<string, Scene> = {
   'blackout': { name: 'Blackout', description: 'All lights off', stages: {} },
 };
 
+// Demo-mode looks for each preset, one entry per MOCK_STAGES zone (same order).
+// Lets presets visibly change the room when running with VITE_MOCK=true.
+export const MOCK_SCENE_LOOKS: Record<string, { color: string; intensity: number }[]> = {
+  '1': [
+    { color: '#5e6ad2', intensity: 50 }, { color: '#4780ff', intensity: 20 },
+    { color: '#b44bff', intensity: 50 }, { color: '#00ff88', intensity: 55 },
+    { color: '#ff8c00', intensity: 25 }, { color: '#e8ff47', intensity: 25 },
+    { color: '#ff3c3c', intensity: 80 },
+  ],
+  'warm-wash': Array.from({ length: 7 }, () => ({ color: '#ff9a3c', intensity: 70 })),
+  'amber-white': [
+    { color: '#ffd9a0', intensity: 80 }, { color: '#ffb347', intensity: 60 },
+    { color: '#fff1dc', intensity: 70 }, { color: '#fff1dc', intensity: 70 },
+    { color: '#ffb347', intensity: 50 }, { color: '#ffd9a0', intensity: 60 },
+    { color: '#ffb347', intensity: 80 },
+  ],
+  'green': Array.from({ length: 7 }, () => ({ color: '#00e676', intensity: 75 })),
+  'red': Array.from({ length: 7 }, () => ({ color: '#ff2d2d', intensity: 75 })),
+  'blackout': Array.from({ length: 7 }, () => ({ color: '#000000', intensity: 0 })),
+};
+
 export const MOCK_SCENE_STATUS: SceneStatus = {
   activeScene: 'red',
   activeTrigger: null,
