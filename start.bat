@@ -87,11 +87,10 @@ echo.
 start "Dimly Server" /min cmd /c "title Dimly Server && node "%~dp0serve.cjs" >> "%~dp0logs\server.log" 2>&1"
 timeout /t 5 /nobreak >nul
 
-REM --- Step 6: Start Cloudflare Tunnel ---
-echo  [6/6] Starting Cloudflare Tunnel (loop.dimly.app)...
-echo.
-start "Dimly Tunnel" /min cmd /c "title Dimly Tunnel && cloudflared.exe tunnel run dimly >> "%~dp0logs\tunnel.log" 2>&1"
-timeout /t 5 /nobreak >nul
+REM --- Step 6: Cloudflare Tunnel removed 2026-12-18 ---
+REM It failed on every boot (no origin cert on this machine) and is not in use.
+REM To bring it back, restore this line once cloudflared has credentials:
+REM start "Dimly Tunnel" /min cmd /c "title Dimly Tunnel && cloudflared.exe tunnel run dimly >> "%~dp0logs\tunnel.log" 2>&1"
 
 REM --- Step 7: Start Watchdog ---
 echo  [7/7] Starting Watchdog...
@@ -106,12 +105,11 @@ echo  ========================================
 echo   All systems go!
 echo.
 echo   Local:   http://localhost:4200
-echo   Remote:  https://loop.dimly.app
 echo   Shaders: deployed to %ELM_SHADERS%
 echo   Logs:    %~dp0logs\
 echo  ========================================
 echo.
-echo  Server and tunnel running in background.
+echo  Server running in background.
 echo  Closing in 5 seconds...
 echo.
 timeout /t 5 /nobreak >nul
